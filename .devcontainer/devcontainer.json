@@ -1,0 +1,19 @@
+{
+  "name": "OnlyOffice VSIX Dev",
+  "dockerFile": "Dockerfile",
+  "features": {
+    "cmake": "latest",
+    "gcc": "latest",
+    "dotnet": "6.0"
+  },
+  "postCreateCommand": "cmake -S . -B build && cmake --build build --target PackageVSIX",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-dotnettools.csharp",
+        "visualstudioexptteam.vscodeintellicode"
+      ]
+    }
+  }
+}

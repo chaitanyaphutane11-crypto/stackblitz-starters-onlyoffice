@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Debugging your C++ DLL
+      "name": "Debug OnlyOfficeCoreEngine (C++)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/OnlyOfficeCoreEngine.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "setupCommands": [{ "text": "enable-pretty-printing" }]
+    },
+    {
+      // Debugging your C# VSIX extension logic
+      "name": "Debug OnlyOfficeVsixPackage (C#)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/OnlyOfficeWorkspace/CsharpExtension/OnlyOfficeVsixPackage.csproj"
+      ],
+      "cwd": "${workspaceFolder}/OnlyOfficeWorkspace/CsharpExtension",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}
